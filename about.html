@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>Zijia 的关于页</title>   
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff6b35, #1e3c72);
+    background-attachment: fixed;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.05) 0%, transparent 70%),
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><defs><filter id="noise"><feTurbulence baseFrequency="0.9" numOctaves="4" stitchTiles="stitch"/></filter></defs><rect width="100%" height="100%" filter="url(%23noise)" opacity="0.03"/></svg>');
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* 导航栏 */
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 20px;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 150, 0, 0.3);
+    box-shadow: 0 0 20px rgba(255, 100, 0, 0.2);
+    position: relative;
+    z-index: 10;
+}
+
+nav a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-size: 18px;
+    transition: all 0.3s ease;
+    text-shadow: 0 0 10px rgba(255, 150, 0, 0.5);
+}
+
+nav a:hover {
+    color: #ff6b35;
+    text-shadow: 0 0 20px rgba(255, 150, 0, 0.8);
+}
+
+/* 主区域 */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 80vh;
+    position: relative;
+    z-index: 5;
+}
+
+/* 卡片 */
+.card {
+    background: rgba(255,255,255,0.1);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 150, 0, 0.4);
+    box-shadow: 
+        0 10px 30px rgba(0,0,0,0.5),
+        0 0 40px rgba(255, 100, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255, 150, 0, 0.1), transparent);
+    animation: shimmer 3s infinite;
+    pointer-events: none;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%) translateY(-100%); }
+    100% { transform: translateX(100%) translateY(100%); }
+}
+
+h1 {
+    margin-bottom: 10px;
+    text-shadow: 0 0 20px rgba(255, 150, 0, 0.5);
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #ff6b35, #ff8c42);
+    color: black;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(255, 100, 0, 0.4);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 150, 0, 0.5);
+}
+
+.btn:hover {
+    background: linear-gradient(135deg, #ff8c42, #ffa366);
+    box-shadow: 0 6px 20px rgba(255, 150, 0, 0.6);
+    transform: translateY(-2px);
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="index.html">首页</a>
+    <a href="about.html">关于</a>
+    <a href="contact.html">联系</a>
+</nav>
+
+<div class="container">
+    <div class="card">
+        <h1>关于我</h1>
+        <p>我在澳大利亚读书 🇦🇺</p>
+        <a href="index.html" class="btn">返回首页</a>
+        <a href="contact.html" class="btn">联系我</a>
+    </div>
+</div>
+
+</body>
+</html>
